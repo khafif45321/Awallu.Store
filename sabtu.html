@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awallu Store | Toko Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#2563eb;--dark:#101828;--muted:#667085;--bg:#f7f9fc;--card:#fff}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--dark);transition:.3s}
+body.dark{--bg:#101827;--dark:#f1f5f9;--card:#1e293b;--muted:#aab5c5}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+header{background:var(--card);position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000b}
+.nav{max-width:1150px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:23px;font-weight:800;color:var(--primary)}
+.logo span{color:#f59e0b}
+.navlinks{display:flex;gap:25px;font-size:13px;font-weight:600}
+.navlinks a:hover{color:var(--primary)}
+.actions{display:flex;gap:12px;align-items:center}
+.action{border:0;background:transparent;color:var(--dark);font-size:19px;cursor:pointer;position:relative}
+.count{position:absolute;top:-9px;right:-10px;background:#ef4444;color:white;border-radius:50%;font-size:10px;padding:3px 6px}
+.hero{max-width:1100px;margin:35px auto;padding:55px 45px;border-radius:22px;background:linear-gradient(120deg,#142e68,#2563eb);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:13px 0}
+.hero p{color:#dbeafe;line-height:1.7;font-size:14px}
+.hero .tag{background:#ffffff25;padding:8px 13px;border-radius:20px;font-size:11px}
+.hero button,.primary{border:0;background:#fbbf24;color:#172033;font-weight:700;padding:13px 20px;border-radius:9px;margin-top:22px;cursor:pointer}
+.hero-art{font-size:120px;color:#ffffffd9;padding:20px}
+main{max-width:1100px;margin:40px auto;padding:0 20px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.section-head h2{font-size:22px}
+.section-head p{font-size:12px;color:var(--muted);margin-top:5px}
+.search{display:flex;background:var(--card);border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;gap:9px;align-items:center;width:250px}
+.search input{border:0;outline:0;background:transparent;color:var(--dark);width:100%;font-size:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filter{padding:9px 16px;border:1px solid #e2e8f0;background:var(--card);color:var(--dark);border-radius:20px;cursor:pointer;font-size:12px}
+.filter.active{background:var(--primary);color:white;border-color:var(--primary)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.product{background:var(--card);border-radius:14px;padding:12px;border:1px solid #e9edf3;transition:.25s}
+.product:hover{transform:translateY(-5px);box-shadow:0 10px 25px #00000012}
+.product img{width:100%;height:160px;object-fit:cover;border-radius:10px;background:#eef2ff}
+.product small{color:var(--muted);font-size:10px;display:block;margin-top:13px}
+.product h3{font-size:13px;margin:6px 0}
+.price{color:var(--primary);font-weight:800;font-size:15px}
+.product button{width:100%;margin-top:12px;padding:10px;border:0;background:var(--primary);color:white;border-radius:8px;cursor:pointer;font-size:11px;font-weight:700}
+.product button:hover{background:#1d4ed8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:45px 0}
+.feature{background:var(--card);padding:20px;border-radius:12px;border:1px solid #e9edf3}
+.feature i{font-size:24px;color:var(--primary);margin-bottom:12px}
+.feature h3{font-size:13px;margin-bottom:6px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.6}
+.cart-panel{position:fixed;right:-420px;top:0;width:min(390px,100%);height:100vh;background:var(--card);z-index:30;padding:23px;box-shadow:-10px 0 35px #0002;transition:.3s;overflow:auto}
+.cart-panel.open{right:0}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.close{background:transparent;border:0;color:var(--dark);font-size:23px;cursor:pointer}
+.cart-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #ddd;padding:13px 0}
+.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:8px}
+.cart-item h4{font-size:12px;margin-bottom:5px}
+.cart-item p{font-size:12px;color:var(--primary);font-weight:700}
+.qty{display:flex;align-items:center;gap:10px;margin-top:7px;font-size:12px}
+.qty button{border:0;background:#e5e7eb;padding:3px 8px;border-radius:4px;cursor:pointer}
+.cart-total{margin-top:25px;display:flex;justify-content:space-between;font-weight:800}
+.checkout{width:100%;background:var(--primary);color:white;border:0;padding:14px;border-radius:9px;margin-top:20px;cursor:pointer;font-weight:700}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:20}
+.overlay.show{display:block}
+.empty{text-align:center;padding:45px 5px;color:var(--muted);font-size:13px}
+footer{background:#101828;color:white;padding:35px 20px;text-align:center;margin-top:50px}
+footer p{font-size:12px;color:#aab5c5;margin-top:10px}
+footer strong{color:#60a5fa}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,1fr)}.hero{margin:20px;padding:30px 22px}.hero-art{font-size:70px}.navlinks{display:none}}
+@media(max-width:480px){.search{width:100%}.section-head{align-items:flex-start;flex-direction:column}.products{gap:10px}.product img{height:125px}.features{grid-template-columns:1fr}.hero-art{font-size:48px}.nav{padding:15px}}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1024px) {
+  .hero {
+    margin: 25px 20px;
+  }
+
+  main {
+    padding: 0 20px;
+  }
+
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 768px) {
+  .nav {
+    padding: 14px 16px;
+  }
+
+  .navlinks {
+    display: none;
+  }
+
+  .hero {
+    margin: 18px 14px;
+    padding: 30px 20px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero-art {
+    font-size: 65px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search {
+    width: 100%;
+  }
+}
+
+/* RESPONSIVE HP KECIL */
+@media (max-width: 480px) {
+  .hero {
+    padding: 25px 16px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .hero p {
+    font-size: 12px;
+  }
+
+  .hero-art {
+    font-size: 42px;
+    padding: 0;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .product {
+    padding: 8px;
+  }
+
+  .product img {
+    height: 115px;
+  }
+
+  .product h3 {
+    font-size: 11px;
+  }
+
+  .price {
+    font-size: 12px;
+  }
+
+  .product button {
+    font-size: 10px;
+    padding: 9px 4px;
+  }
+
+  .cart-panel {
+    width: 100%;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+ <nav class="nav">
+  <a href="#" class="logo">Awallu<span>.</span>Store</a>
+  <div class="navlinks">
+   <a href="#home">Beranda</a><a href="#produk">Produk</a><a href="#layanan">Layanan</a>
+  </div>
+  <div class="actions">
+   <button class="action" onclick="toggleDark()" title="Mode gelap"><i class="fas fa-moon"></i></button>
+   <button class="action" onclick="openCart()" title="Keranjang">
+    <i class="fas fa-shopping-cart"></i><span class="count" id="count">0</span>
+   </button>
+  </div>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <span class="tag">WELCOME TO AWALLU STORE</span>
+  <h1>Belanja Mudah,<br>Harga Bersahabat.</h1>
+  <p>Temukan produk pilihan dengan harga terbaik.<br>Belanja praktis dan nyaman dari rumah.</p>
+  <button onclick="document.getElementById('produk').scrollIntoView({behavior:'smooth'})">Belanja Sekarang <i class="fas fa-arrow-right"></i></button>
+ </div>
+ <div class="hero-art"><i class="fas fa-bag-shopping"></i></div>
+</section>
+
+<main>
+ <section id="produk">
+  <div class="section-head">
+   <div><h2>Produk Pilihan</h2><p>Temukan produk favoritmu hari ini.</p></div>
+   <div class="search"><i class="fas fa-search"></i><input id="search" placeholder="Cari produk..." oninput="renderProducts()"></div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="products" id="products"></div>
+ </section>
+
+ <section class="features" id="layanan">
+  <div class="feature"><i class="fas fa-truck-fast"></i><h3>Pengiriman Mudah</h3><p>Pengiriman produk ke alamat pelanggan.</p></div>
+  <div class="feature"><i class="fas fa-shield-halved"></i><h3>Belanja Aman</h3><p>Transaksi dan pemesanan lebih praktis.</p></div>
+  <div class="feature"><i class="fas fa-headset"></i><h3>Layanan Pelanggan</h3><p>Hubungi kami untuk informasi produk.</p></div>
+ </section>
+</main>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-panel" id="cart">
+ <div class="cart-head"><h2>Keranjang Belanja</h2><button class="close" onclick="closeCart()">&times;</button></div>
+ <div id="cartItems"></div>
+ <div class="cart-total"><span>Total</span><span id="total">Rp0</span></div>
+ <button class="checkout" onclick="checkout()"><i class="fab fa-whatsapp"></i> Checkout WhatsApp</button>
+</aside>
+
+<footer>
+ <h2>Awallu<strong> Store.</strong></h2>
+ <p>Belanja mudah, nyaman, dan terpercaya.</p>
+ <p>© 2026 Awallu Store. All Rights Reserved.</p>
+</footer>
+
+<script>
+const products = [
+ {id:1,name:"Headset Gaming",category:"Elektronik",price:85000,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+ {id:2,name:"Jam Tangan",category:"Fashion",price:125000,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+ {id:3,name:"Tas Ransel",category:"Fashion",price:150000,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
+ {id:4,name:"Keyboard",category:"Elektronik",price:175000,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"},
+ {id:5,name:"Sepatu Casual",category:"Fashion",price:220000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+ {id:6,name:"Kamera",category:"Elektronik",price:350000,img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500"},
+ {id:7,name:"Botol Minum",category:"Aksesoris",price:45000,img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500"},
+ {id:8,name:"Kacamata",category:"Aksesoris",price:65000,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"}
+];
+
+let cart = JSON.parse(localStorage.getItem("awalluCart") || "[]");
+let activeCategory = "Semua";
+
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+
+function renderFilters(){
+ const categories = ["Semua",...new Set(products.map(p=>p.category))];
+ document.getElementById("filters").innerHTML = categories.map(c=>
+ `<button class="filter ${activeCategory===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+ ).join("");
+}
+function setCategory(c){activeCategory=c;renderFilters();renderProducts();}
+
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const data=products.filter(p=>(activeCategory==="Semua"||p.category===activeCategory)&&p.name.toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=data.length?data.map(p=>`
+ <article class="product">
+  <img src="${p.img}" alt="${p.name}" loading="lazy">
+  <small>${p.category}</small>
+  <h3>${p.name}</h3>
+  <div class="price">${rupiah(p.price)}</div>
+  <button onclick="addCart(${p.id})"><i class="fas fa-plus"></i> Tambah Keranjang</button>
+ </article>`).join(""):`<p class="empty">Produk tidak ditemukan.</p>`;
+}
+
+function saveCart(){
+ localStorage.setItem("awalluCart",JSON.stringify(cart));
+ renderCart();
+}
+function addCart(id){
+ const item=cart.find(i=>i.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ saveCart();
+ alert("Produk berhasil ditambahkan!");
+}
+function changeQty(id,amount){
+ const item=cart.find(i=>i.id===id);
+ if(!item)return;
+ item.qty+=amount;
+ cart=cart.filter(i=>i.qty>0);
+ saveCart();
+}
+function renderCart(){
+ const count=cart.reduce((s,i)=>s+i.qty,0);
+ const total=cart.reduce((s,i)=>s+i.qty*products.find(p=>p.id===i.id).price,0);
+ document.getElementById("count").textContent=count;
+ document.getElementById("total").textContent=rupiah(total);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(i=>{
+ const p=products.find(x=>x.id===i.id);
+ return `<div class="cart-item">
+ <img src="${p.img}" alt="${p.name}">
+ <div><h4>${p.name}</h4><p>${rupiah(p.price)}</p>
+ <div class="qty"><button onclick="changeQty(${i.id},-1)">−</button>${i.qty}<button onclick="changeQty(${i.id},1)">+</button></div></div>
+ </div>`;
+ }).join(""):`<div class="empty"><i class="fas fa-shopping-basket fa-3x"></i><p>Keranjang masih kosong.</p></div>`;
+}
+function openCart(){
+ document.getElementById("cart").classList.add("open");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("cart").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+}
+function checkout(){
+ if(!cart.length){alert("Keranjang masih kosong!");return;}
+ const total=cart.reduce((s,i)=>s+i.qty*products.find(p=>p.id===i.id).price,0);
+ let message="Halo Awallu Store, saya ingin memesan:%0A";
+ cart.forEach(i=>{
+ const p=products.find(x=>x.id===i.id);
+ message+=`%0A- ${p.name} (${i.qty} x ${rupiah(p.price)})`;
+ });
+ message+=`%0A%0ATotal: ${rupiah(total)}%0AMohon informasi cara pemesanannya.`;
+ // GANTI nomor berikut dengan nomor WhatsApp toko.
+ const nomor="628989701802";
+ window.open(`https://wa.me/${nomor}?text=${message}`,"_blank");
+}
+function toggleDark(){document.body.classList.toggle("dark");}
+renderFilters();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
